@@ -6,13 +6,13 @@ _ft_strcmp:
 
 .loop:
     mov dl, byte [rdi + rax]
-    mov dl, byte [rsi + rax]
+    mov cl, byte [rsi + rax]
     cmp dl, cl
     jne .diff
-    test dl, cl
+    test dl, dl
     je .diff
     inc rax
-    je .loop
+    jmp .loop
 
 .diff:
     movzx eax, dl
